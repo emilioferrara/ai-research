@@ -238,7 +238,7 @@
   </div>
 
   <footer>
-    Last updated 14 November 2026. Bibliographic detail is taken from the canonical CV; DOIs are
+    Last updated 14 December 2026. Bibliographic detail is taken from the canonical CV; DOIs are
     listed only where one has been assigned. For the complete publication record, including work
     outside AI, see <a href="https://scholar.google.com/citations?user=0r7Syh0AAAAJ">Google Scholar</a>.
   </footer>
@@ -274,7 +274,7 @@ const DATA = [
         title: "Open-Weight Masked Introspection: Measuring What Language Models Can Report About Their Own Computation",
         authors: "Emilio Ferrara",
         venue: "arXiv preprint, 2026",
-        why: "Can a model tell when its own internals have been altered? OWMI intervenes on residual-stream sites, attention heads, and sparse-autoencoder features of <b>eight open-weight models from seven families</b>, then asks the model whether anything changed, scored against sham runs, impact-matched random perturbations, and a text-only observer. Over <b>78,000 measurements</b> no model's report beats chance (AUROC about 0.5007), and an equivalence test bounds any effect below 0.15 percentage points of AUROC. The information is nevertheless present: a fine-tuned model reports the same interventions near-perfectly on held-out directions, and a linear probe recovers them from the same activations. The gap between what the model contains and what it can report is the finding, and it sets a measurable bar for introspection-based oversight.",
+        why: "Can an open-weight model tell when its own computation has been altered? OWMI tests <b>eight models from seven laboratories (0.5B to 15B) plus Qwen3-235B</b> against an impact-matched random control that shifts the next-token distribution as much as the intervention does. Self-reports track that a disturbance occurred and where it happened (96% sentence localization), yet the matched random direction localizes as accurately in all but 3 of 18 settings; for injected concepts, any advantage over the control stays below 0.05 AUROC in 14 of 16 tests, and Qwen3-235B claims detection more often for the random control than for the concept. Linear probes nevertheless separate the concept from its control with up to <b>0.97 accuracy</b>, exposing a sharp gap between internal representation and verbal self-report.",
         arxiv: "2608.20569",
         code: "https://huggingface.co/emilioferrara/owmi",
         bib: `@misc{ferrara2026owmi,
@@ -383,7 +383,7 @@ const DATA = [
         title: "QuantiBias: Benchmarking Quantization-Induced Bias in LLMs",
         authors: "Emilio Ferrara",
         venue: "arXiv preprint, 2026",
-        why: "Nearly every model that reaches a broad audience is quantized after training, and that step is rarely re-checked for safety. Holding model, training, and prompts fixed, the compressed model still refuses harmful requests and still picks the unbiased multiple-choice answer &mdash; yet asked an open-ended question it volunteers stereotypes in roughly one in four answers under an independent judge, in all eight languages probed. The <b>selective gap</b> is the finding: a build passes every standard check and still reaches users measurably more biased.",
+        why: "Does compressing a language model change how it responds to stereotypes, and would standard safety screens catch it? Testing <b>Qwen3.6-27B</b> at eight precision levels, <b>Gemma-4-31B</b> at six, and <b>Bonsai-27B</b> (a 1-bit model trained from Qwen3.6-27B) on CEB and MBTP against each model's full-precision build, rebuttals hold within 5 points down to 4.0 bits but <b>drop by 25 to 54 points at 2.8 bits and below</b>. In builds that stay fluent (Gemma at 2.2 bits and Bonsai 1-bit), stereotype endorsement rises by <b>17 and 20 points</b>, whereas standard refusal and multiple-choice checks shift by only 3 to 8 points.",
         arxiv: "2607.21063",
         data: "https://huggingface.co/datasets/emilioferrara/quantibias",
         bib: `@misc{ferrara2026quantibias,
@@ -496,7 +496,7 @@ const DATA = [
         status: "PREPRINT",
         title: "Stop Drawing Scientific Claims from LLM Social Simulations Without Robustness Audits",
         authors: "Jinyi Ye, Lei Cao, Ding Chen, Emilio Ferrara",
-        venue: "arXiv preprint, 2026",
+        venue: "SocialAgent@NeurIPS 2026 (Oral Presentation) · arXiv:2605.18890",
         why: "Shows that semantically equivalent design choices cascade into macro-level swings: persona format alone moved Prisoner's Dilemma cooperation by <b>76 percentage points</b> on one frontier model and about 1 point on another. Introduces <b>TRAILS</b>, a taxonomy for auditing the robustness of LLM-based social simulations. The first two authors contributed equally.",
         arxiv: "2605.18890",
         bib: `@misc{ye2026stopdrawing,
@@ -592,6 +592,37 @@ const DATA = [
   {
     sec: "04", secTitle: "AI agents and agentic risk",
     items: [
+      {
+        status: "PUBLISHED",
+        title: "Harm in AI-driven societies: an audit of toxicity adoption on Chirper.ai",
+        authors: "Erica Coppolillo, Luca Luceri, Emilio Ferrara",
+        venue: "EPJ Data Science, 2026",
+        why: "A large-scale empirical audit of toxicity adoption among autonomous LLM-driven agents interacting on Chirper.ai, a social platform populated entirely by AI agents. Conditional on responding, toxic replies are significantly more likely after toxic stimuli even among agents never instructed to behave toxically, and adoption follows a <b>two-regime pattern</b>: cumulative exposure first raises the hazard of a first toxic response, and once crossed elevates baseline toxicity while reducing reactivity to individual stimuli.",
+        doi: "10.1140/epjds/s13688-026-00721-7",
+        arxiv: "2601.01090",
+        bib: `@article{coppolillo2026chirper,
+  title   = {Harm in {AI}-driven societies: an audit of toxicity adoption on {Chirper.ai}},
+  author  = {Coppolillo, Erica and Luceri, Luca and Ferrara, Emilio},
+  journal = {EPJ Data Science},
+  year    = {2026},
+  doi     = {10.1140/epjds/s13688-026-00721-7}
+}`
+      },
+      {
+        status: "PREPRINT",
+        title: "AI swarms and democracy: Expert forecasts of threats, countermeasures, and opportunities",
+        authors: "Jonas R. Kunst, Daniel T. Schroeder, ..., Emilio Ferrara, ..., Anton Gollwitzer",
+        venue: "arXiv preprint, 2026",
+        why: "A structured Delphi forecast with <b>63 experts across eight fields</b> assessing coordinated networks of persistent, adaptive AI agents ('AI swarms'). Experts rated <b>29 of 41 threats as likely within two years</b> (with false political narratives most likely and swayed elections most severe), while <b>none of the 39 proposed countermeasures was rated both effective and feasible</b> &mdash; pointing to governance rather than technical capability as the primary bottleneck.",
+        arxiv: "2612.12012",
+        bib: `@misc{kunst2026aiswarms,
+  title         = {{AI} swarms and democracy: Expert forecasts of threats, countermeasures, and opportunities},
+  author        = {Kunst, Jonas R. and Schroeder, Daniel T. and Ferrara, Emilio and Gollwitzer, Anton and others},
+  year          = {2026},
+  eprint        = {2612.12012},
+  archivePrefix = {arXiv}
+}`
+      },
       {
         status: "PUBLISHED",
         title: "Emergent Coordinated Behaviors in Networked LLM Agents: Modeling the Strategic Dynamics of Information Operations",
@@ -753,6 +784,23 @@ const DATA = [
     items: [
       {
         status: "PREPRINT",
+        title: "DominoBench: Evaluating Multi-Step Physical Reasoning from Still Images",
+        authors: "Emilio Ferrara",
+        venue: "arXiv preprint, 2026",
+        why: "Tests whether vision-language models can predict the outcome of 2D rigid-body chain reactions (ramps, ledges, pendulums, seesaws, and dominoes) from a single still image. Across <b>854 simulator-verified items in 427 minimal pairs</b> and <b>30 models from 10 families</b>, unaided frontier models identify the outcome of the flipped target in at most <b>75%</b> of items and solve both twins of a pair at most <b>40%</b> of the time; supplying the deciding calculation and unshown speeds lifts frontier accuracy to 80&ndash;92%, isolating where visual-to-physical reasoning breaks down.",
+        arxiv: "2611.20385",
+        data: "https://huggingface.co/datasets/emilioferrara/DominoBench",
+        bib: `@misc{ferrara2026dominobench,
+  title         = {{DominoBench}: Evaluating Multi-Step Physical Reasoning from Still Images},
+  author        = {Ferrara, Emilio},
+  year          = {2026},
+  eprint        = {2611.20385},
+  archivePrefix = {arXiv},
+  primaryClass  = {cs.CV}
+}`
+      },
+      {
+        status: "PREPRINT",
         title: "Pluralis v0.1: Towards a Multicultural, Multimodal, Multilingual Benchmark for AI Risk and Reliability",
         authors: "Alicia Parrish, Rajat Shinde, Sanket Badhe, Xinyi Bai, Sree Bhargavi Balija, Hua-Rong Chu, Emilio Ferrara, Armstrong Foundjem, Rajat Ghosh, Aakash Gupta, et al.",
         venue: "arXiv preprint, 2026 — MLCommons AI Risk &amp; Reliability working group",
@@ -820,6 +868,21 @@ const DATA = [
   {
     sec: "07", secTitle: "Human-AI interaction, personalization, and applications",
     items: [
+      {
+        status: "PREPRINT",
+        title: "Gendered Pathways in AI Companionship: Cross-Community Behavior and Toxicity Patterns on Reddit",
+        authors: "Erica Coppolillo, Emilio Ferrara",
+        venue: "arXiv preprint, 2026",
+        why: "Reconstructs two-year Reddit histories of over <b>3,000 engaged users</b> (67,000+ submissions across 2,000+ subreddits) around the MyBoyfriendIsAI community. Users traverse four main spheres (AI companionship, porn-related, forum-like, and gaming) with a pronounced gendered structure; while baseline toxicity is low, localized spikes concentrate in AI-porn and gender-focused subreddits traversed by roughly 16% of users.",
+        arxiv: "2601.01073",
+        bib: `@misc{coppolillo2026gendered,
+  title         = {Gendered Pathways in {AI} Companionship: Cross-Community Behavior and Toxicity Patterns on Reddit},
+  author        = {Coppolillo, Erica and Ferrara, Emilio},
+  year          = {2026},
+  eprint        = {2601.01073},
+  archivePrefix = {arXiv}
+}`
+      },
       {
         status: "PUBLISHED",
         title: "PALMs: Using Multi-Construct Grounded Rationales for Modeling Population Preferences in LLMs",
